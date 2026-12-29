@@ -1,3 +1,15 @@
+# Groupe 2 — Classroom 1
+
+| Matricule | Nom et prénoms |
+|---|---|
+| 1591 H-F | RAVELOSON Tsiory Fanantenana |
+| 1630 H-F | RAKOTONIRINAMPIJORO Rojoniaina Claudius |
+| 1663 H-F | ANDRIANJAFIMANANA Tsiriniaina Mathieu |
+| 1687 H-F | RAKOTOARIJAONA Malalanantenaina Antsa Fihobiana |
+| 1698 H-F | NATOLOTRINIAVO Tafitasoa Thierry |
+| 1706 H-F | RAJAONARIVONY Kanto Arilala  |
+
+---
 ---
 title: ISSCAN - Projet IA
 colorFrom: blue
