@@ -1,3 +1,14 @@
+---
+title: ISSCAN - Projet IA
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: "6.34.0"
+python_version: "3.12"
+app_file: space_app.py
+pinned: false
+---
+
 # Groupe 2 — Classroom 1
 
 | Matricule | Nom et prénoms |
@@ -9,16 +20,6 @@
 | 1698 H-F | NATOLOTRINIAVO Tafitasoa Thierry |
 | 1706 H-F | RAJAONARIVONY Kanto Arilala  |
 
----
----
-title: ISSCAN - Projet IA
-colorFrom: blue
-colorTo: green
-sdk: gradio
-sdk_version: "6.34.0"
-python_version: "3.12"
-app_file: space_app.py
-pinned: false
 ---
 
 # Prédiction de la cancérogénicité à partir de caractéristiques moléculaires
