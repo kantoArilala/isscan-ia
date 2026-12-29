@@ -1,0 +1,24 @@
+{
+  "n_structures": 838,
+  "n_dev": 671,
+  "n_test_pfe_non_evalue": 167,
+  "n_variables_finales": 441,
+  "n_features_initiales": 4864,
+  "mean_cv_balanced_accuracy": 0.6239858490566037,
+  "std_cv_balanced_accuracy": 0.046735262075807193,
+  "mean_cv_accuracy": 0.6319292426755114,
+  "mean_cv_f1": 0.6844828690937783,
+  "baseline_balanced_accuracy": 0.5,
+  "confusion_cv": [
+    [
+      156,
+      112
+    ],
+    [
+      135,
+      268
+    ]
+  ],
+  "data_sha256": "31f8f18c2ccd93ece6cd51b8a243caa2a8bac9947b9bf7703adb174a1438e1a3",
+  "evaluation": "Validation croisée groupée, développement uniquement. Choix provisoire issu de 04 ; pas un test indépendant."
+}

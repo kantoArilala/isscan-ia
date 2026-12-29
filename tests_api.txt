@@ -1,0 +1,10 @@
+test_health (test_api.TestAPI.test_health) ... ok
+test_home (test_api.TestAPI.test_home) ... ok
+test_invalid (test_api.TestAPI.test_invalid) ... ok
+test_multifragment (test_api.TestAPI.test_multifragment) ... ok
+test_valid (test_api.TestAPI.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.282s
+
+OK

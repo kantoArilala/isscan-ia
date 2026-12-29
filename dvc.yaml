@@ -1,0 +1,63 @@
+stages:
+  prepare:
+    cmd: python prepare.py
+    deps:
+    - prepare.py
+    - cleaning.py
+    - mmc7.csv
+    outs:
+    - data/processed/isscan_clean.csv:
+        cache: false
+    - data/processed/audit_smiles.csv:
+        cache: false
+    - data/processed/corrections.csv:
+        cache: false
+  features:
+    cmd: python features.py
+    deps:
+    - features.py
+    - data/processed/isscan_clean.csv
+    - requirements.txt
+    outs:
+    - data/processed/X_features.csv.gz:
+        cache: false
+    - data/processed/dictionnaire_KR.csv:
+        cache: false
+  train:
+    cmd: python train.py
+    deps:
+    - train.py
+    - features.py
+    - mmc7.csv
+    - data/processed/isscan_clean.csv
+    - data/processed/X_features.csv.gz
+    - requirements-dev.txt
+    outs:
+    - model.pkl:
+        cache: false
+    - reports/cv_scores.csv:
+        cache: false
+    - reports/repartition.csv:
+        cache: false
+    - reports/variables_selectionnees.csv:
+        cache: false
+    - reports/reference.csv:
+        cache: false
+    - reports/current.csv:
+        cache: false
+    - reports/mlflow_run_id.txt:
+        cache: false
+    metrics:
+    - reports/metrics.json:
+        cache: false
+  monitor:
+    cmd: python monitor.py
+    deps:
+    - monitor.py
+    - reports/reference.csv
+    - reports/current.csv
+    outs:
+    - reports/drift_report.html:
+        cache: false
+    - reports/monitoring_note.txt:
+        cache: false

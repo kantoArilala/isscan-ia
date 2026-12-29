@@ -1,0 +1,138 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python prepare.py
+    deps:
+    - path: cleaning.py
+      hash: md5
+      md5: 868c33e00580c4b35a66f2821300e5a8
+      size: 1874
+    - path: mmc7.csv
+      hash: md5
+      md5: bb2ed905aa417858a5db4cc518954af8
+      size: 311522
+    - path: prepare.py
+      hash: md5
+      md5: 0f5d59ea3b564ac83bda7ec6384ed9fc
+      size: 7321
+    outs:
+    - path: data/processed/audit_smiles.csv
+      hash: md5
+      md5: 2b988fb116ae2d0f6962bb15a738b715
+      size: 131755
+    - path: data/processed/corrections.csv
+      hash: md5
+      md5: 4092179c09c9ebaba4090132c3e92f3c
+      size: 1476
+    - path: data/processed/isscan_clean.csv
+      hash: md5
+      md5: 03e196d493dc7b5f9ef278ded2252d8c
+      size: 48085
+  features:
+    cmd: python features.py
+    deps:
+    - path: data/processed/isscan_clean.csv
+      hash: md5
+      md5: 03e196d493dc7b5f9ef278ded2252d8c
+      size: 48085
+    - path: features.py
+      hash: md5
+      md5: 85db343a066e02fe0cc84a2f1f843095
+      size: 1484
+    - path: requirements.txt
+      hash: md5
+      md5: c1463a62aac4c81ad3a20f88010b4e02
+      size: 137
+    outs:
+    - path: data/processed/X_features.csv.gz
+      hash: md5
+      md5: 1cd943845507e7ea578a0d501b2bf25b
+      size: 77911
+    - path: data/processed/dictionnaire_KR.csv
+      hash: md5
+      md5: 3f90f6b6aa72d49c82542283103e8d8c
+      size: 197096
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/processed/X_features.csv.gz
+      hash: md5
+      md5: 1cd943845507e7ea578a0d501b2bf25b
+      size: 77911
+    - path: data/processed/isscan_clean.csv
+      hash: md5
+      md5: 03e196d493dc7b5f9ef278ded2252d8c
+      size: 48085
+    - path: features.py
+      hash: md5
+      md5: 85db343a066e02fe0cc84a2f1f843095
+      size: 1484
+    - path: mmc7.csv
+      hash: md5
+      md5: bb2ed905aa417858a5db4cc518954af8
+      size: 311522
+    - path: requirements-dev.txt
+      hash: md5
+      md5: e3ec58addeb14c6fe073d534e45ffb08
+      size: 97
+    - path: train.py
+      hash: md5
+      md5: 56d3e553f86e5bd65a3c38a74da7f000
+      size: 8029
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 8cbfbffbba6b23fb67ce6969da1f1472
+      size: 9180
+    - path: reports/current.csv
+      hash: md5
+      md5: 612eda25e762e60adbde84baa22f4c85
+      size: 4042
+    - path: reports/cv_scores.csv
+      hash: md5
+      md5: 2a99285350a87f0821a9b3ad0512feed
+      size: 469
+    - path: reports/metrics.json
+      hash: md5
+      md5: 349c1c8c3bcdaa7f75eb87a50d12d7fd
+      size: 662
+    - path: reports/mlflow_run_id.txt
+      hash: md5
+      md5: ec3259e814eaa9f40f28efa32cd23853
+      size: 33
+    - path: reports/reference.csv
+      hash: md5
+      md5: 2141cb22338d41d912fba8d67e3c7e03
+      size: 16169
+    - path: reports/repartition.csv
+      hash: md5
+      md5: 79a32aa9ff65fd1e07a5adbb2b01d962
+      size: 19697
+    - path: reports/variables_selectionnees.csv
+      hash: md5
+      md5: 3f9b123d5e53cd1666c3bc95976461f9
+      size: 3551
+  monitor:
+    cmd: python monitor.py
+    deps:
+    - path: monitor.py
+      hash: md5
+      md5: ba34a31ab5099bfbe56e08f6e270a91a
+      size: 843
+    - path: reports/current.csv
+      hash: md5
+      md5: 612eda25e762e60adbde84baa22f4c85
+      size: 4042
+    - path: reports/reference.csv
+      hash: md5
+      md5: 2141cb22338d41d912fba8d67e3c7e03
+      size: 16169
+    outs:
+    - path: reports/drift_report.html
+      hash: md5
+      md5: b4eea4fdbbc480ab89a1a82d2a66c9ff
+      size: 3852667
+    - path: reports/monitoring_note.txt
+      hash: md5
+      md5: 2af721254316e58cb622ed3b16fbd512
+      size: 136

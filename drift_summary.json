@@ -1,0 +1,61 @@
+{
+  "metrics": [
+    {
+      "id": "15e89f895b482f9b84ba7274ed18a106",
+      "metric_name": "DriftedColumnsCount(drift_share=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:DriftedColumnsCount",
+        "drift_share": 0.5
+      },
+      "value": {
+        "count": 1.0,
+        "share": 0.25
+      }
+    },
+    {
+      "id": "6926bd18bef1853d084c6a56e76c4d4b",
+      "metric_name": "ValueDrift(column=MolWt,method=K-S p_value,threshold=0.05)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "MolWt",
+        "method": "K-S p_value",
+        "threshold": 0.05
+      },
+      "value": 0.22724868897613607
+    },
+    {
+      "id": "57af2da08f235f96d0bad6b95ad42b7e",
+      "metric_name": "ValueDrift(column=MolLogP,method=K-S p_value,threshold=0.05)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "MolLogP",
+        "method": "K-S p_value",
+        "threshold": 0.05
+      },
+      "value": 0.1531231900834423
+    },
+    {
+      "id": "ff5f1c86c9dd15f18b3b3c8f72a952ba",
+      "metric_name": "ValueDrift(column=NumHeteroAtoms,method=K-S p_value,threshold=0.05)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "NumHeteroAtoms",
+        "method": "K-S p_value",
+        "threshold": 0.05
+      },
+      "value": 0.7665050167085778
+    },
+    {
+      "id": "d0ebd68848d6e1ea1b1e4103d257233a",
+      "metric_name": "ValueDrift(column=NumAromaticRings,method=chi-square p_value,threshold=0.05)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "NumAromaticRings",
+        "method": "chi-square p_value",
+        "threshold": 0.05
+      },
+      "value": 0.0007833998512651963
+    }
+  ],
+  "tests": []
+}

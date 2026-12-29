@@ -1,0 +1,6 @@
+* text=auto eol=lf
+mmc7.csv -text
+*.csv.gz -text
+*.pkl -text
+*.png -text
+*.pdf -text
