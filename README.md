@@ -1,6 +1,5 @@
 ---
 title: ISSCAN - Projet IA
-emoji: 🧪
 colorFrom: blue
 colorTo: green
 sdk: gradio
