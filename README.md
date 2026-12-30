@@ -79,6 +79,12 @@ Dans chaque pli, nous effectuons la sélection uniquement sur la partie entraîn
 
 Les quatre descripteurs sont conservés, puis standardisés à partir des données d'entraînement. Le modèle de démonstration est une régression logistique équilibrée (`class_weight="balanced"`). Après les cinq tours de validation, la sélection et le modèle sont réentraînés sur l'ensemble de développement, ce qui produit un modèle utilisant **441 variables**.
 
+### Comparaison exploratoire des algorithmes
+
+En complément du modèle de démonstration, nous avons comparé la régression logistique, Random Forest et le SVM à noyau RBF à une référence majoritaire, dans la branche [`experiment/comparaison-modeles`](https://github.com/kantoArilala/isscan-ia/tree/experiment/comparaison-modeles). Les quatre configurations utilisent les mêmes 671 structures de développement, les mêmes cinq plis de validation croisée et une sélection des variables effectuée sur la partie entraînement de chaque pli. Les 167 structures réservées ne participent pas à cette comparaison. Les paramètres et les métriques de chaque configuration ont été enregistrés séparément dans MLflow.
+
+L'exactitude équilibrée moyenne est de 62,80 % pour Random Forest, 62,40 % pour la régression logistique, 60,55 % pour le SVM et 50,00 % pour la référence majoritaire. La régression logistique demeure le modèle déployé : elle a été choisie initialement pour sa simplicité et la démonstration du pipeline MLOps, et l'écart de 0,40 point avec Random Forest ne permet pas d'établir une supériorité. Les résultats détaillés figurent dans le [rapport de comparaison](https://github.com/kantoArilala/isscan-ia/blob/49350d3651f3170b41d68142e6d4665401320930/docs/comparaison_modeles.md).
+
 ## 5. Résultats
 
 | Indicateur | Valeur |
@@ -150,7 +156,7 @@ La préparation des données, l'entraînement, la génération du rapport, l'ex�
 
 Notre réalisation démontre l'intégration des étapes principales d'un cycle MLOps, mais n'a pas pour objectif de fournir un modèle toxicologique prêt pour un usage réel.
 
-Nous devons encore vérifier certaines identités de substances, comparer d'autres modèles, évaluer le domaine d'applicabilité et procéder à une évaluation finale indépendante. Les classes de cancérogénicité concernent des observations expérimentales chez le rat. Les scores de sortie sont des scores de classification non calibrés, et ne représentent ni un diagnostic ni une probabilité de cancer chez l'humain.
+Nous devons encore vérifier certaines identités de substances, approfondir la comparaison des modèles, évaluer le domaine d'applicabilité et procéder à une évaluation finale indépendante. Les classes de cancérogénicité concernent des observations expérimentales chez le rat. Les scores de sortie sont des scores de classification non calibrés, et ne représentent ni un diagnostic ni une probabilité de cancer chez l'humain.
 
 ## Références
 
