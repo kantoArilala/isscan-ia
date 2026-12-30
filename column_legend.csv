@@ -1,0 +1,12 @@
+Colonnes;Legendes
+Substance ID;Numero interne de la ligne dans ce fichier (unique).
+ChemName;Nom de la substance.
+CAS;Numero CAS : identifiant international d une substance chimique. Vide pour quelques substances.
+Carc;Resultat de cancerogenicite : Positive ou Negative. C est la colonne a predire dans un projet QSAR.
+TD50_Rat;Mesure de puissance cancerogene chez le rat (definition de la Carcinogenic Potency Database : dose en mg/kg/jour). Plus la valeur est petite, plus la substance est puissante.  NP  ou  ND  = pas de valeur chiffree.
+MolWeight;Masse moleculaire (g/mol).
+Formula;Formule brute de la molecule.
+SMILES;Texte qui decrit la structure de la molecule : c est ce que le modele QSAR va lire .
+Reference;Source de l information (CPDB, NTP suivi d un numero de rapport, IARC, TOXNET, SOC).
+Rat_Male_Canc / Rat_Female_Canc;Codes 1, 2, 3 ou ND pour le rat male / femelle. Leur signification n est pas expliquee dans le fichier : a verifier dans l article d origine.
+Rat_Male_NTP / Rat_Female_NTP;Niveau de preuve du National Toxicology Program : CE = preuve claire, SE = preuve partielle, EE = preuve equivoque, NE = aucune preuve. ND = pas d information (probable).
