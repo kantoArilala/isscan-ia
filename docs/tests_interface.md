@@ -39,8 +39,8 @@ On peut aussi cliquer sur l'un des deux exemples proposés sous la case de saisi
 | # | Substance | SMILES saisi | SMILES nettoyé | Classe | Score (classe positive) |
 |---|---|---|---|---|---|
 | 1 | Benzène (exemple) | `c1ccccc1` | `c1ccccc1` | 1 – positive | 0,5944 |
-| 2 | Éthanol (exemple) | `cco` | `CCO` | 1 – positive | 0,5839 |
-| 3 | Éthinylestradiol | `C#C[C@@]1(O)CC[C@]2(C)[C@]1(C)CC[C@]1(C)c3ccc(O)cc3CC[C@@]21C` | identique | 1 – positive | 0,6932 |
+| 2 | Éthanol (exemple) | `CCO` | `CCO` | 1 – positive | 0,5839 |
+| 3 | Éthinylestradiol | `C#C[C@]1(O)CC[C@H]2[C@@H]3CCc4cc(O)ccc4[C@H]3CC[C@@]21C` | identique | 1 – positive | 0,6932 |
 | 4 | Urée | `C(N)(N)=O` | `NC(N)=O` | 0 – négative | 0,2193 |
 | 5 | 3-Aminotriazole (SMILES incorrect) | `n1c(nnc1)N` | — | — | Structure invalide ou non pris en charge |
 
@@ -74,7 +74,7 @@ Aucun résultat n'est produit et l'application ne plante pas.
 ## 5. Observations
 
 - **L'interface fonctionne** : les entrées valides donnent un résultat complet, et l'entrée invalide est bien rejetée avec un message d'erreur.
-- **Le nettoyage des SMILES est utile** : `cco` devient `CCO` et `C(N)(N)=O` devient `NC(N)=O`. Une même molécule écrite de plusieurs façons donne donc la même entrée pour le modèle.
+- **Le nettoyage des SMILES est utile** :  `C(N)(N)=O` devient `NC(N)=O`. Une même molécule écrite de plusieurs façons donne donc la même entrée pour le modèle.
 - **Les scores des exemples sont proches du seuil.** Le modèle décide « positive » quand le score dépasse 0,5. Le benzène (0,5944) et l'éthanol (0,5839) sont positifs de justesse, donc la prédiction est peu tranchée. Cela correspond à l'avertissement affiché : le score n'est pas une probabilité calibrée.
 - **Les résultats varient avec la molécule** : de 0,2193 (urée) à 0,6932 (éthinylestradiol), ce qui montre que le modèle ne répond pas toujours la même chose.
 
