@@ -95,6 +95,10 @@ Ces résultats correspondent à la validation sur l'ensemble de développement. 
 
 Les rapports et paramètres sont enregistrés dans `reports/`. MLflow conserve les paramètres, métriques et artefacts de chaque entraînement. Le fichier sérialisé `model.pkl` contient le modèle entraîné et la liste des variables retenues.
 
+La régression logistique a été choisie initialement pour sa simplicité et pour démontrer le fonctionnement du pipeline MLOps. La comparaison exploratoire montre que Random Forest obtient un score d'exactitude équilibrée légèrement supérieur (62,80 % contre 62,40 %), mais cet écart ne permet pas de conclure à une supériorité établie. Nous avons donc conservé le modèle initial pour la démonstration.
+
+Les résultats détaillés sont présentés dans le [rapport de comparaison des modèles](docs/comparaison_modeles.md).
+
 ## 6. API de prédiction
 
 L'API reproduit les étapes de nettoyage et d'extraction des caractéristiques employées à l'entraînement. Elle sélectionne les colonnes attendues par le modèle et renvoie la classe prédite.
