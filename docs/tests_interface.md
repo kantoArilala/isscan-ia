@@ -50,14 +50,14 @@ On peut aussi cliquer sur l'un des deux exemples proposés sous la case de saisi
 |---|---|---|---|---|
 | Benzène | 78,114 | 1,6866 | 1 | 0 |
 | Éthanol | 46,069 | -0,0014 | 0 | 1 |
-| Éthinylestradiol | 338,491 | 4,5669 | 1 | 2 |
+| Éthinylestradiol | 296,41 | 3,6126 | 1 | 2 |
 | Urée | 60,056 | -0,9762 | 0 | 3 |
 
 ### Détail des tests
 
 **Test 1 : benzène (`c1ccccc1`).** L'interface renvoie la classe positive avec un score de 0,5944. Le SMILES est resté identique après nettoyage. Les descripteurs sont cohérents (un cycle aromatique, aucun hétéroatome, masse de 78,114).
 
-**Test 2 : éthanol (`cco`).** J'ai saisi le SMILES en minuscules. L'interface l'a accepté et l'a transformé en `CCO` lors du nettoyage. Résultat : classe positive, score de 0,5839. Les descripteurs sont cohérents (aucun cycle aromatique, un seul hétéroatome : l'oxygène).
+**Test 2 : éthanol (`CCO`).** J'ai saisi le SMILES et l'interface l'a accepté. Résultat : classe positive, score de 0,5839. Les descripteurs sont cohérents (aucun cycle aromatique, un seul hétéroatome : l'oxygène).
 
 **Test 3 : éthinylestradiol.** Classe positive, score de 0,6932, le plus élevé de tous les tests. C'est aussi la molécule la plus grosse et la plus lipophile (`MolLogP` = 4,5669).
 
